@@ -4,9 +4,191 @@
 Статус: черновик спецификации прототипа. Значения, помеченные как «проверить», нужно сверить с документацией и исходниками перед реализацией.
 
 Документация:
-- Meshtastic: https://meshtastic.org/docs/overview/
+- Meshtastic: https://meshtastic.org/docs/overview/ https://github.com/meshtastic
 - Документация Python-библиотеки Meshtastic: https://python.meshtastic.org/
 - Reticulum, понимание работы сети и формат пакетов: https://markqvist.github.io/Reticulum/manual/understanding.html#wire-format
+XMLF: https://pypi.org/project/lxmf/
+Reticulum Wiki: https://reticulum.miraheze.org/wiki/Welcome
+Moskow RNS:https://rns.moscow/#map
+Rmap:https://rmap.world/
+rns_recipes:https://rns.recipes/
+Meshmap:https://meshmap.net/
+
+
+## 0.01 Процесс установки rns и Команды
+
+pip install rns / pipx install rns
+ystem daemon rnsd
+rnstatus
+rnpath
+rnprobe
+rncp
+rnid
+rnsh
+rnx
+rngit
+git-remote-rns
+
+## 0.02 Пример Сервера RNS
+
+[reticulum]
+  enable_transport = False
+  share_instance = Yes
+  panic_on_interface_error = No
+
+[logging]
+  # 0 - критичные, 4 - обычные, 7 - отладка
+  loglevel = 4
+
+[interfaces]
+
+  # Автоматический поиск пиров в локальной сети (Ethernet/WiFi)
+  [[Default Interface]]
+    type = AutoInterface
+    enabled = Yes
+
+  # TCP-сервер, к которому могут подключаться другие узлы
+  [[TCP Server]]
+    type = TCPServerInterface
+    enabled = Yes
+    listen_ip = 0.0.0.0
+    listen_port = 4242
+
+[Unit]
+Description=RNS example server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=<ваш_пользователь>
+WorkingDirectory=/home/<ваш_пользователь>/rns_server
+ExecStart=/usr/bin/python3 /home/<ваш_пользователь>/rns_server/server.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+## Серверная Часть
+
+#!/usr/bin/env python3
+"""
+Пример RNS-сервера.
+
+Требования:
+    pip install rns
+
+Конфигурация Reticulum: ~/.reticulum/config (создаётся автоматически при первом запуске).
+"""
+
+import os
+import time
+import RNS
+
+APP_NAME = "example_app"
+ASPECT = "server"
+IDENTITY_PATH = "server_identity"   # файл с закрытым ключом сервера
+ANNOUNCE_INTERVAL = 300             # секунд между анонсами
+
+# Запуск стека Reticulum (читает конфиг интерфейсов)
+reticulum = RNS.Reticulum()
+
+# Загружаем идентичность или создаём новую
+if os.path.isfile(IDENTITY_PATH):
+    identity = RNS.Identity.from_file(IDENTITY_PATH)
+else:
+    identity = RNS.Identity()
+    identity.to_file(IDENTITY_PATH)
+
+# Входящая точка назначения (destination) для одиночных соединений
+destination = RNS.Destination(
+    identity,
+    RNS.Destination.IN,
+    RNS.Destination.SINGLE,
+    APP_NAME,
+    ASPECT,
+)
+
+# ---------- Обработчики запросов ----------
+
+def handle_status(path, data, request_id, link_id, remote_identity, requested_at):
+    """Обрабатывает запрос по пути /status и возвращает ответ в виде bytes."""
+    RNS.log(f"Запрос {path} от {RNS.prettyhexrep(remote_identity.hash) if remote_identity else 'аноним'}")
+    response = f"OK; server time={time.time():.0f}"
+    return response.encode("utf-8")
+
+destination.register_request_handler(
+    "/status",
+    response_generator=handle_status,
+    allow=RNS.Destination.ALLOW_ALL,
+)
+
+# ---------- Обработчики соединений (Link) ----------
+
+def on_packet(message, packet):
+    """Получает данные от клиента по уже установленному Link."""
+    RNS.log(f"Получено {len(message)} байт: {message!r}")
+    reply = b"ACK: " + message
+    RNS.Packet(packet.link, reply).send()
+
+def on_link_closed(link):
+    RNS.log("Соединение закрыто")
+
+def on_link_established(link):
+    RNS.log(f"Установлено соединение: {link}")
+    link.set_packet_callback(on_packet)
+    link.set_link_closed_callback(on_link_closed)
+
+destination.set_link_established_callback(on_link_established)
+
+# ---------- Основной цикл ----------
+
+def main():
+    RNS.log(f"Сервер запущен. Адрес: {RNS.prettyhexrep(destination.hash)}")
+    destination.announce()
+    last_announce = time.time()
+
+    try:
+        while True:
+            time.sleep(1)
+            if time.time() - last_announce >= ANNOUNCE_INTERVAL:
+                destination.announce()
+                last_announce = time.time()
+    except KeyboardInterrupt:
+        RNS.log("Остановка сервера")
+
+if __name__ == "__main__":
+    main(
+
+## 0.1.Мои мысли и идеи
+
+XMLF Формат следует этой общей структуре:
+
+    Пункт назначения
+    Источник
+    Ed25519 Подпись
+    Полезная нагрузка
+        Временная метка
+        Контент
+        Титульный
+        Поля
+
+User-facing clients built on LXMF include:
+
+    Sideband
+    MeshChatX
+    Nomad Network
+    Columba
+
+Community-provided tools and utilities for LXMF include:
+
+    LXMFy
+    LXMF-Bot
+    LXMF Messageboard
+    LXMEvent
+    RangeMap
+    LXMF Tools
+
+
 
 ## 1. Цель
 
