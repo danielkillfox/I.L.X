@@ -1,44 +1,54 @@
 # I.L.X — межсетевой шлюз Reticulum ↔ Meshtastic
 
-Версия: v3.2
+Версия: v5
 Статус: черновик спецификации прототипа. Значения, помеченные как «проверить», нужно сверить с документацией и исходниками перед реализацией.
 
-Документация:
-- Meshtastic: https://meshtastic.org/docs/overview/ https://github.com/meshtastic
+## Документация и полезные ресурсы
+
+- Meshtastic: https://meshtastic.org/docs/overview/
+- Репозиторий Meshtastic: https://github.com/meshtastic
 - Документация Python-библиотеки Meshtastic: https://python.meshtastic.org/
-- Reticulum, понимание работы сети и формат пакетов: https://markqvist.github.io/Reticulum/manual/understanding.html#wire-format
-XMLF: https://pypi.org/project/lxmf/
-Reticulum Wiki: https://reticulum.miraheze.org/wiki/Welcome
-Moskow RNS:https://rns.moscow/#map
-Rmap:https://rmap.world/
-rns_recipes:https://rns.recipes/
-Meshmap:https://meshmap.net/
+- Reticulum, понимание сети и формат пакетов: https://markqvist.github.io/Reticulum/manual/understanding.html#wire-format
+- LXMF на PyPI: https://pypi.org/project/lxmf/
+- Reticulum Wiki: https://reticulum.miraheze.org/wiki/Welcome
+- Moscow RNS: https://rns.moscow/#map
+- Rmap: https://rmap.world/
+- rns_recipes: https://rns.recipes/
+- Meshmap: https://meshmap.net/
 
+---
 
-## 0.01 Процесс установки rns и Команды
+## 0. Установка и запуск Reticulum
 
-pip install rns / pipx install rns Linux
-python -m pip install rns Windows
-ystem daemon rnsd
-rnstatus
-rnpath
-rnprobe
-rncp
-rnid
-rnsh
-rnx
-rngit
-git-remote-rns
+### 0.1. Установка и команды
 
-## 0.02 Пример Сервера RNS
+Установка:
+- Linux: `pipx install rns` или `pip install rns`
+- Windows: `python -m pip install rns`
 
+Команды, которые понадобятся:
+- `rnsd` — системный демон Reticulum
+- `rnstatus` — состояние интерфейсов и сети
+- `rnpath` — маршруты до destination
+- `rnprobe` — проверка доступности destination
+- `rncp` — копирование файлов между узлами
+- `rnid` — работа с identity
+- `rnsh` — удалённая оболочка
+- `rnx` — утилита для команд по сети
+- `rngit` и `git-remote-rns` — работа с git через Reticulum
+
+### 0.2. Пример конфига
+
+Конфиг находится в `~/.reticulum/config` (на Windows в `%USERPROFILE%\.reticulum\config`). Файл создаётся при первом запуске, его можно отредактировать вручную.
+
+```
 [reticulum]
   enable_transport = False
   share_instance = Yes
   panic_on_interface_error = No
 
 [logging]
-  # 0 - критичные, 4 - обычные, 7 - отладка
+  # 0 — критичные, 4 — обычные, 7 — отладка
   loglevel = 4
 
 [interfaces]
@@ -54,50 +64,13 @@ git-remote-rns
     enabled = Yes
     listen_ip = 0.0.0.0
     listen_port = 4242
+```
 
-[Unit]
-Description=RNS example server
-After=network-online.target
-Wants=network-online.target
+### 0.3. Пример серверной части
 
-[Service]
-User=<ваш_пользователь>
-WorkingDirectory=/home/<ваш_пользователь>/rns_server
-ExecStart=/usr/bin/python3 /home/<ваш_пользователь>/rns_server/server.py
-Restart=on-failure
+Скрипт `server.py` поднимает destination, отвечает на запрос `/status` и отвечает эхом на данные по установленному Link.
 
-[Install]
-WantedBy=multi-user.target
-
-
-[reticulum]
-  enable_transport = False
-  share_instance = Yes
-  panic_on_interface_error = No
-
-[logging]
-  loglevel = 4
-
-[interfaces]
-
-  [[Default Interface]]
-    type = AutoInterface
-    enabled = Yes
-
-  [[TCP Server]]
-    type = TCPServerInterface
-    enabled = Yes
-    listen_ip = 0.0.0.0
-    listen_port = 4242
-
-
-## Запуск
-
-cd $env:USERPROFILE\rns_server
-python server.py
-
-## Серверная Часть
-
+```python
 #!/usr/bin/env python3
 """
 Пример RNS-сервера.
@@ -185,38 +158,55 @@ def main():
         RNS.log("Остановка сервера")
 
 if __name__ == "__main__":
-    main(
+    main()
+```
 
-## 0.1.Мои мысли и идеи
+Сигнатуры методов (`set_packet_callback`, `set_link_closed_callback`, `register_request_handler` и др.) проверить по версии RNS, которую ставишь.
 
-XMLF Формат следует этой общей структуре:
+### 0.4. Запуск
 
-    Пункт назначения
-    Источник
-    Ed25519 Подпись
-    Полезная нагрузка
-        Временная метка
-        Контент
-        Титульный
-        Поля
+Linux:
 
-User-facing clients built on LXMF include:
+```
+cd ~/rns_server
+python3 server.py
+```
 
-    Sideband
-    MeshChatX
-    Nomad Network
-    Columba
+Windows (PowerShell):
 
-Community-provided tools and utilities for LXMF include:
+```
+cd $env:USERPROFILE\rns_server
+python server.py
+```
 
-    LXMFy
-    LXMF-Bot
-    LXMF Messageboard
-    LXMEvent
-    RangeMap
-    LXMF Tools
+### 0.5. Автозапуск на Linux (systemd)
 
+Юнит кладётся в отдельный файл `/etc/systemd/system/rns-server.service`. Конфиг Reticulum здесь не меняется.
 
+```
+[Unit]
+Description=RNS example server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=<ваш_пользователь>
+WorkingDirectory=/home/<ваш_пользователь>/rns_server
+ExecStart=/usr/bin/python3 /home/<ваш_пользователь>/rns_server/server.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+После создания файла:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable --now rns-server
+```
+
+---
 
 ## 1. Цель
 
@@ -375,7 +365,7 @@ decoded {
 - Тип распространения: `broadcast` (0), `transport` (1).
 - Тип заголовка: `type 1` — один адрес, `type 2` — два адреса.
 
-Примерные размеры пакетов на проводе, без IFAC:
+Примерные размеры пакетов на проводе, без IFAC (проверить по версии RNS):
 
 - Path Request: 51 байт
 - Announce: 167 байт
@@ -421,7 +411,8 @@ decoded {
 
 Ссылки на библиотеки, которые будем использовать для разработки. Перед использованием каждую нужно проверить по документации и версии.
 
-**Meshtastic (Python):**
+### 12.1. Meshtastic (Python)
+
 - Установка: https://pypi.org/project/meshtastic/ (`pip install meshtastic`)
 - Документация: https://python.meshtastic.org/
 
@@ -431,7 +422,8 @@ decoded {
 - получение подтверждений (ACK) и ошибок отправки, это нужно для статусов `delivered` и `sent_unconfirmed`;
 - поля `MeshPacket` и `Data` в актуальной версии и значения `portnum`.
 
-**LXMF (Python):**
+### 12.2. LXMF (Python)
+
 - Библиотека: https://pypi.org/project/lxmf/ (`pip install lxmf`)
 
 Что нужно выяснить по этой библиотеке:
@@ -440,9 +432,41 @@ decoded {
 - структура LXMF-сообщения: заголовок, подпись, поле для произвольных данных. Нужно, чтобы понять, куда класть `msg_id` и `ttl` из envelope;
 - сохранение и загрузка identity, чтобы у шлюза был постоянный адрес.
 
-**Reticulum API (неподтверждённый источник):**
+Структура LXMF-сообщения, по имеющимся материалам:
+
+```
+Пункт назначения
+Источник
+Ed25519 подпись
+Полезная нагрузка
+    Временная метка
+    Контент
+    Титул
+    Поля
+```
+
+Проверить по исходникам LXMF, какие поля обязательные и можно ли добавить в `Поля` свои данные для envelope.
+
+### 12.3. Reticulum API (неподтверждённый источник)
+
 - Ссылка: https://github.com/attermann/ReticulumAPI
 - Статус: не проверено. Я не знаю, что это за проект, поддерживается ли он и соответствует ли текущей версии RNS. Использовать только после ручной проверки. Основной источник для RNS остаётся официальный репозиторий `markqvist/Reticulum` и его документация.
+
+### 12.4. Экосистема LXMF
+
+Клиенты, построенные на LXMF:
+- Sideband
+- MeshChatX
+- Nomad Network
+- Columba
+
+Сообщество и утилиты для LXMF:
+- LXMFy
+- LXMF-Bot
+- LXMF Messageboard
+- LXMEvent
+- RangeMap
+- LXMF Tools
 
 ## 13. Источники
 
@@ -466,7 +490,7 @@ decoded {
 - Переносить ли announce через шлюз или заменить его на `nodeinfo` в envelope.
 - Какой режим интерфейса выбрать для Meshtastic-стороны шлюза и для Reticulum-стороны.
 - Поддерживает ли нужный интерфейс IFAC, и стоит ли его включать на LoRa-стороне.
-- Что делает `ReticulumAPI` и можно ли на него опираться (раздел 12).
+- Что делает `ReticulumAPI` и можно ли на него опираться (раздел 12.3).
 - Как работает ACK в Python-библиотеке Meshtastic и что возвращает отправка.
 - Какой формат полей у LXMF-сообщения, и можно ли передать в нём `msg_id`.
 
