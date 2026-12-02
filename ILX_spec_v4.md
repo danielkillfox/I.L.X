@@ -17,7 +17,8 @@ Meshmap:https://meshmap.net/
 
 ## 0.01 Процесс установки rns и Команды
 
-pip install rns / pipx install rns
+pip install rns / pipx install rns Linux
+python -m pip install rns Windows
 ystem daemon rnsd
 rnstatus
 rnpath
@@ -67,6 +68,33 @@ Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
+
+
+[reticulum]
+  enable_transport = False
+  share_instance = Yes
+  panic_on_interface_error = No
+
+[logging]
+  loglevel = 4
+
+[interfaces]
+
+  [[Default Interface]]
+    type = AutoInterface
+    enabled = Yes
+
+  [[TCP Server]]
+    type = TCPServerInterface
+    enabled = Yes
+    listen_ip = 0.0.0.0
+    listen_port = 4242
+
+
+## Запуск
+
+cd $env:USERPROFILE\rns_server
+python server.py
 
 ## Серверная Часть
 
