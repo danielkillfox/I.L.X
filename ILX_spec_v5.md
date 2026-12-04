@@ -15,10 +15,13 @@
 - Rmap: https://rmap.world/
 - rns_recipes: https://rns.recipes/
 - Meshmap: https://meshmap.net/
+- Reticulum Forum:https://meshchatx.com/forum/
 
 ---
 
 ## 0. Установка и запуск Reticulum
+
+C:\Users\<имя>\.reticulum - Путь Где лежат файлы Reticulum,очиститить для запуска "Чистой" Установки
 
 ### 0.1. Установка и команды
 
