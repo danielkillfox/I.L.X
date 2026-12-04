@@ -19,6 +19,15 @@
 
 ---
 
+## Используемый Софт
+
+
+NomadNet:https://github.com/markqvist/nomadnet
+Sideband:https://github.com/markqvist/Sideband
+Reticulum MeshChat:https://github.com/liamcottle/reticulum-meshchat
+MeshChatX:https://github.com/Quad4-Software/MeshChatX/releases#release-v4.11.0 ( 4.12.0/4.12.1/4.12.2 биты)
+
+
 ## 0. Установка и запуск Reticulum
 
 C:\Users\<имя>\.reticulum - Путь Где лежат файлы Reticulum,очиститить для запуска "Чистой" Установки
