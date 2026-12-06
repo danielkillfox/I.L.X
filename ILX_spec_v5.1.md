@@ -521,3 +521,142 @@ Ed25519 подпись
 - Для анализа нужен уровень пакетов, а не эфира. Эфирный уровень понадобится позже, когда появится RNode.
 - Пакеты Reticulum имеют фиксированную структуру: заголовок, адреса, контекст и данные до 465 байт. Announce распространяется по режимам интерфейсов, поэтому шлюз должен учитывать эти режимы, чтобы не создавать лавину объявлений.
 - Для разработки есть официальные Python-библиотеки Meshtastic и LXMF с документацией. Их API нужно изучить перед кодом.
+
+
+
+## Тест_1 Связь между узлами и  Логирование(-vvvv) 06.12.2026
+
+┌──(kali㉿Kali)-[~]
+└─$ rnsd -vvvv
+[2026-12-06 11:25:12] [Debug]    Reticulum running in interpreted mode
+[2026-12-06 11:25:12] [Verbose]  Loaded Transport Identity from storage
+[2026-12-06 11:25:12] [Verbose]  Identity keys created for <037d01f59d35e4a53e5c8794a2a5cbf7>
+[2026-12-06 11:25:12] [Debug]    Started dataplane ingress control: High/mid/low water marks are 921/696/102 packets
+[2026-12-06 11:25:12] [Debug]    Started dataplane egress control
+[2026-12-06 11:25:12] [Debug]    Started shared instance interface: Shared Instance[rns/default]
+[2026-12-06 11:25:12] [Extra]    Cleaning resource and packet caches...
+[2026-12-06 11:25:12] [Verbose]  Bringing up system interfaces...
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] No link-local IPv6 address configured for lo, skipping interface
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Selecting link-local address fe80::a00:27ff:fe5b:ba7d for interface eth0
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Creating unicast discovery listener on eth0 with address fe80::a00:27ff:fe5b:ba7d
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Creating multicast discovery listener on eth0 with address ff12:0:d70b:fb1c:16e4:5e39:485e:31e1
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Selecting link-local address fe80::6d39:f9c0:8e3b:2ba0 for interface happ-xray
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Creating unicast discovery listener on happ-xray with address fe80::6d39:f9c0:8e3b:2ba0
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] Creating multicast discovery listener on happ-xray with address ff12:0:d70b:fb1c:16e4:5e39:485e:31e1
+[2026-12-06 11:25:12] [Extra]    AutoInterface[Default Interface] hardware MTU set to 1196
+[2026-12-06 11:25:12] [Verbose]  AutoInterface[Default Interface] discovering peers for 1.92 seconds...
+[2026-12-06 11:25:14] [Extra]    TCPServerInterface[Try Understand Reticulum/0.0.0.0:4242] hardware MTU set to 16384
+[2026-12-06 11:25:14] [Verbose]  System interfaces are ready
+[2026-12-06 11:25:14] [Debug]    Utilising cryptography backend "openssl, PyCA 51.0.0"
+[2026-12-06 11:25:14] [Verbose]  Configuration loaded from /home/kali/.reticulum/config
+[2026-12-06 11:25:14] [Verbose]  Loaded 0 known destinations from storage in 42.92µs
+[2026-12-06 11:25:14] [Debug]    Unused path linger time is 1h and 45m
+[2026-12-06 11:25:14] [Debug]    Loaded announce rate table from storage
+[2026-12-06 11:25:14] [Verbose]  Loaded 0 path table entries from storage
+[2026-12-06 11:25:14] [Verbose]  Loaded 0 tunnel table entries from storage
+[2026-12-06 11:25:14] [Verbose]  Transport instance <5bd4389344f77b3054af07043ccc4f82> started
+[2026-12-06 11:25:14] [Debug]    Starting stamp worker
+[2026-12-06 11:25:14] [Notice]   Started rnsd version 1.6.1
+[2026-12-06 11:26:12] [Verbose]  Accepting incoming TCP connection
+[2026-12-06 11:26:12] [Extra]    TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774] hardware MTU set to 16384
+[2026-12-06 11:26:12] [Verbose]  Spawned new TCPClient Interface: TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:26:12] [Pathing]  Tunnel endpoint <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b> established.
+[2026-12-06 11:26:14] [Debug]    Heap trimmed, RSS 52.47 MB
+[2026-12-06 11:26:37] [Extra]    Unstamped path request for <8ab334b687e62653fea5fd2917f5590f>
+[2026-12-06 11:26:37] [Pathing]  Path request for <8ab334b687e62653fea5fd2917f5590f> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:26:37] [Pathing]  Ignoring path request for <8ab334b687e62653fea5fd2917f5590f> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774], no path known
+[2026-12-06 11:26:45] [Verbose]  Accepting incoming TCP connection
+[2026-12-06 11:26:45] [Extra]    TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854] hardware MTU set to 16384
+[2026-12-06 11:26:45] [Verbose]  Spawned new TCPClient Interface: TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854]
+[2026-12-06 11:26:45] [Pathing]  Tunnel endpoint <8efd4739a712df2fc8a3a8c43289854ba51fd14fd22eb1d6e4e3c54cdd7e433a> established.
+[2026-12-06 11:27:24] [Pathing]  Stamped path request for <1c8dd46a74171227e13896967050357b> with value 18.1015625
+[2026-12-06 11:27:24] [Pathing]  Path request for <1c8dd46a74171227e13896967050357b> on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854]
+[2026-12-06 11:27:24] [Pathing]  Ignoring path request for <1c8dd46a74171227e13896967050357b> on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854], no path known
+[2026-12-06 11:27:26] [Extra]    In-flight path request entry for <8ab334b687e62653fea5fd2917f5590f> timed out and was removed
+[2026-12-06 11:27:26] [Extra]    Removed 1 in-flight path request entry
+[2026-12-06 11:27:30] [Pathing]  Stamped path request for <bb72ea78f81ee7c9ce6201dd5834ef27> with value 18.96484375
+[2026-12-06 11:27:30] [Pathing]  Path request for <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854]
+[2026-12-06 11:27:30] [Pathing]  Ignoring path request for <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854], no path known
+[2026-12-06 11:27:36] [Pathing]  Stamped path request for <bb72ea78f81ee7c9ce6201dd5834ef27> with value 17.45703125
+[2026-12-06 11:27:36] [Pathing]  Path request on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854] for <bb72ea78f81ee7c9ce6201dd5834ef27> already in-flight, batching to existing
+[2026-12-06 11:27:47] [Pathing]  Skipping ingress limit check for <bb72ea78f81ee7c9ce6201dd5834ef27> due to waiting path requests
+[2026-12-06 11:27:47] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Got matching announce, answering waiting discovery path request for <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854]
+[2026-12-06 11:27:47] [Pathing]  Destination <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) is now 1 hops away via <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Path to <bb72ea78f81ee7c9ce6201dd5834ef27> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:47] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Destination <b72bd560dea9f56d6d74f6278de97b8d> (v:n) is now 1 hops away via <b72bd560dea9f56d6d74f6278de97b8d> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Path to <b72bd560dea9f56d6d74f6278de97b8d> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:47] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Destination <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) is now 1 hops away via <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Path to <bb72ea78f81ee7c9ce6201dd5834ef27> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:47] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Destination <b72bd560dea9f56d6d74f6278de97b8d> (v:n) is now 1 hops away via <b72bd560dea9f56d6d74f6278de97b8d> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Pathing]  Path to <b72bd560dea9f56d6d74f6278de97b8d> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:47] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:47] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Pathing]  Rebroadcasting announce for <bb72ea78f81ee7c9ce6201dd5834ef27> with hop count 1
+[2026-12-06 11:27:48] [Pathing]  Rebroadcasting announce for <b72bd560dea9f56d6d74f6278de97b8d> with hop count 1
+[2026-12-06 11:27:48] [Extra]    Added announce to queue (height 1) on AutoInterface[Default Interface] for processing in 8ms 886µs
+[2026-12-06 11:27:48] [Extra]    Added announce to queue (height 1) on TCPServerInterface[Try Understand Reticulum/0.0.0.0:4242] for processing in 8ms 363µs
+[2026-12-06 11:27:48] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774] for processing in 7ms 844µs
+[2026-12-06 11:27:48] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854] for processing in 7ms 391µs
+[2026-12-06 11:27:48] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Pathing]  Destination <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) is now 1 hops away via <bb72ea78f81ee7c9ce6201dd5834ef27> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Pathing]  Path to <bb72ea78f81ee7c9ce6201dd5834ef27> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:48] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Pathing]  Destination <b72bd560dea9f56d6d74f6278de97b8d> (v:n) is now 1 hops away via <b72bd560dea9f56d6d74f6278de97b8d> on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Pathing]  Path to <b72bd560dea9f56d6d74f6278de97b8d> associated with tunnel <7ad009e05017a31c5de7df4f2d95bd874f68342fc7b9f7a0125cec5860c8733b>
+[2026-12-06 11:27:48] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:48] [Extra]    Proof received on correct interface, transporting it via TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854]
+[2026-12-06 11:27:49] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:49] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:49] [Pathing]  Rebroadcasting announce for <bb72ea78f81ee7c9ce6201dd5834ef27> with hop count 1
+[2026-12-06 11:27:49] [Pathing]  Rebroadcasting announce for <b72bd560dea9f56d6d74f6278de97b8d> with hop count 1
+[2026-12-06 11:27:49] [Extra]    Added announce to queue (height 1) on AutoInterface[Default Interface] for processing in 8ms 985µs
+[2026-12-06 11:27:49] [Extra]    Added announce to queue (height 1) on TCPServerInterface[Try Understand Reticulum/0.0.0.0:4242] for processing in 8ms 264µs
+[2026-12-06 11:27:49] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774] for processing in 7ms 803µs
+[2026-12-06 11:27:49] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854] for processing in 7ms 377µs
+[2026-12-06 11:27:49] [Extra]    Valid announce for <bb72ea78f81ee7c9ce6201dd5834ef27> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:49] [Extra]    Valid announce for <b72bd560dea9f56d6d74f6278de97b8d> (v:n) 1 hops away, received on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774]
+[2026-12-06 11:27:55] [Pathing]  Rebroadcasting announce for <bb72ea78f81ee7c9ce6201dd5834ef27> with hop count 1
+[2026-12-06 11:27:55] [Pathing]  Rebroadcasting announce for <b72bd560dea9f56d6d74f6278de97b8d> with hop count 1
+[2026-12-06 11:27:55] [Extra]    Added announce to queue (height 1) on AutoInterface[Default Interface] for processing in 8ms 924µs
+[2026-12-06 11:27:55] [Extra]    Added announce to queue (height 1) on TCPServerInterface[Try Understand Reticulum/0.0.0.0:4242] for processing in 8ms 438µs
+[2026-12-06 11:27:55] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.101:51774] for processing in 7ms 941µs
+[2026-12-06 11:27:55] [Extra]    Added announce to queue (height 1) on TCPInterface[Client on Try Understand Reticulum/192.168.0.124:59854] for processing in 7ms 423µs
+[2026-12-06 11:27:56] [Extra]    Completed announce processing for <bb72ea78f81ee7c9ce6201dd5834ef27>, local rebroadcast limit reached
+[2026-12-06 11:27:56] [Extra]    Completed announce processing for <b72bd560dea9f56d6d74f6278de97b8d>, local rebroadcast limit reached
+
+
+
+## Test_2 Захват пакетов через WireShark: 06.12.2026
+1) 7E        метка начала письма
+2) 50        шапка: «адресов два, письмо нужно переслать дальше»
+3) 00        сколько раз письмо уже пересылали (пока 0)
+5bd4389344f77b3054af07043ccc4f82   адрес ретранслятора, то есть самой Kali
+bb72ea78f81ee7c9ce6201dd5834ef27   адрес получателя
+8ab334b687e62653fea5fd2917f5590f - адресс отправителя
+
+## Итог 1.0
+
+LXMF - Адрес полученый из Публичного ключа
+
+Публичный ключ у узла Reticulum состоит из двух частей: один для шифрования (X25519), один для подписей (Ed25519).
+ Вместе это 64 байта.
+
+ Адрес (16 байт, 32 hex-символа) получается хешированием этого публичного ключа вместе с названием приложения (lxmf.delivery). Хеш короче и удобнее для маршрутизации, но обратно из него ключ не восстановить.
+
+ публичный ключ, которым реально шифруют, передаётся отдельно, в пакетах announce.
+
+
+ Проблемы расшифровки через Приватный ключ:
+-В Reticulum у связи (Link) свои ключи: они создаются заново для каждой сессии (ephemeral keys). Приватный ключ узла используется только для установки соединения. Поэтому содержимое Link-трафика по одному приватному ключу не расшифровать. Это так называемая прямая секретность (forward secrecy). Проверь в исходниках Link.py.
+-Одиночные пакеты (DATA на SINGLE destination) шифруются с ephemeral ключом отправителя, и получатель выводит общий ключ из своего приватного. Тут приватный ключ работает, но нужна обвязка на Python через RNS API.
