@@ -1,5 +1,6 @@
-from serial.tools import *
-from serial.tools import list_ports
+import serial
+import serial.tools.list_ports
+import time
 
 General_Connecting_Meshtastic = 0
 
