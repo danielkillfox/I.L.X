@@ -1,4 +1,4 @@
-class Meshtastic:
+class Meshtastic: ## Таблица для пакетов Meshtastic
     def __init__(self,from_id,to_id,channel,id,hop_limit,hop_start,priority,relay_node,rx_time,rx_snr):
         Meshtastic.from_id = 0
         Meshtastic.to_id = 0
