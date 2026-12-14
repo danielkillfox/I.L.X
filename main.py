@@ -1,36 +1,46 @@
 import sys
-from PySide6.QtWidgets import *
+
+from PySide6.QtWidgets import (
+    QApplication,
+    QLabel,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+
         self.setWindowTitle("I.L.X")
-        self.resize(360, 180)
+        self.resize(400, 250)
 
-        self.input = QLineEdit()
-        self.input.setPlaceholderText("Введите имя")
-
-        self.button = QPushButton("Поздороваться")
-        self.result = QLabel("")
+        self.label = QLabel()
+        self.button = QPushButton("Нажми меня")
+        self.button.clicked.connect(self.on_button_clicked)
 
         layout = QVBoxLayout()
-        layout.addWidget(self.input)
+        layout.addWidget(self.label)
         layout.addWidget(self.button)
-        layout.addWidget(self.result)
 
-        container = QWidget()
-        container.setLayout(layout)
-        self.setCentralWidget(container)
+        central_widget = QWidget()
+        central_widget.setLayout(layout)
+        self.setCentralWidget(central_widget)
 
-        # Сигнал clicked вызывает метод greet
-        self.button.clicked.connect(self.greet)
-
-    def greet(self):
-        name = self.input.text().strip() or "мир"
-        self.result.setText(f"Привет, {name}!")
+    def on_button_clicked(self):
+        self.label.setText("Кнопка нажата!")
 
 
-app = QApplication(sys.argv)
-window = MainWindow()
-window.show()
-sys.exit(app.exec())
+def main():
+    app = QApplication(sys.argv)
+
+    window = MainWindow()
+    window.show()
+
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

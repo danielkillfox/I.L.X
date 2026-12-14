@@ -1,7 +1,7 @@
 from serial.tools import *
 from serial.tools import list_ports
 
-General_Connecting_Meshtastic = 1
+General_Connecting_Meshtastic = 0
 
 
 
